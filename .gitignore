@@ -2,6 +2,7 @@
 .gradle/
 .idea/
 build/
+manual-apk-build/
 local.properties
 captures/
 .externalNativeBuild/
