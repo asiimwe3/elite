@@ -3,6 +3,7 @@
 .idea/
 build/
 manual-apk-build/
+manual-apk-build-live/
 local.properties
 captures/
 .externalNativeBuild/
