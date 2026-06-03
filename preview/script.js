@@ -1,70 +1,100 @@
+const featurePanels = (items) => items.map(([title, body, tag = "Open"]) => `
+  <article class="panel">
+    <p class="tag">${tag}</p>
+    <h3>${title}</h3>
+    <p>${body}</p>
+  </article>
+`).join("");
+
 const screens = {
   home: `
     <section class="panel hero">
       <p class="eyebrow">Elite Members</p>
       <h2 class="title">Create. Connect. Earn.</h2>
       <p class="copy">A premium mobile platform for creators, entrepreneurs, marketplace sellers, communities, and AI-powered member tools.</p>
-      <button class="cta" data-jump="members">Start exploring</button>
+      <button class="cta" data-jump="community">Start exploring</button>
     </section>
     <div class="row">
       <div class="stat"><strong>Social</strong><span>Community</span></div>
       <div class="stat"><strong>Creator</strong><span>Tools</span></div>
       <div class="stat"><strong>Market</strong><span>Commerce</span></div>
     </div>
-    <article class="panel"><p class="tag">Open</p><h3>Membership</h3><p>Upgrade from bronze to platinum for deeper platform access.</p></article>
-    <article class="panel"><p class="tag">Open</p><h3>Creator Channels</h3><p>Watch videos, subscribe to channels, and join live streams.</p></article>
-    <article class="panel"><p class="tag">Open</p><h3>AI Future Lab</h3><p>Companions, memories, shared experiences, and legacy tools.</p></article>
+    ${featurePanels([
+      ["About", "Platform story, promise, and contact path imported from the public website."],
+      ["Membership", "Bronze, Silver, Gold, and Platinum tiers with access rules."],
+      ["Community", "Feed, events, messages, photo albums, memories, and community activity."],
+      ["Channels", "Video channels, livestreams, subscriptions, and my channel tools."],
+      ["Marketplace", "Items, orders, seller dashboard, local pricing, wallet, and boosted listings."],
+      ["Creator Lab", "Studio tools, analytics, collaborations, and publishing workflow."],
+      ["Future Lab", "AI companions, shared experiences, life legacy, dream journal, and memory palace."],
+      ["Dashboard", "Profile, wallet, social reputation, settings, and member overview."]
+    ])}
   `,
-  members: `
+  community: `
     <p class="eyebrow">Elite Members</p>
-    <h2 class="title">Membership</h2>
-    <p class="copy">Choose your access level and unlock creator, marketplace, and AI tools.</p>
-    <article class="panel"><h3>Bronze</h3><p>Start your private profile, feed, and community access.</p><span class="price">Free</span></article>
-    <article class="panel"><h3>Silver</h3><p>Add marketplace tools, channels, and creator subscriptions.</p><span class="price">UGX 30k/mo</span></article>
-    <article class="panel"><h3>Gold</h3><p>Unlock AI Lab, boosted listings, advanced creator analytics.</p><span class="price">UGX 75k/mo</span></article>
-    <article class="panel"><h3>Platinum</h3><p>Full access, priority support, collaborations, and future lab.</p><span class="price">UGX 150k/mo</span></article>
-  `,
-  feed: `
-    <p class="eyebrow">Elite Members</p>
-    <h2 class="title">Elite Feed</h2>
-    <p class="copy">Community posts, creator updates, events, and member wins.</p>
+    <h2 class="title">Community</h2>
+    <p class="copy">Feed, events, messages, member spaces, albums, and memories in one social hub.</p>
     <article class="panel"><h3>Share an update</h3><p>Post a win, product launch, collaboration idea, or community question.</p><button class="cta">Create post</button></article>
     <article class="panel"><p class="tag">Creator Win</p><h3>Brian Ochieng</h3><p>Just launched my first creator channel and hit 300 subscribers this week.</p></article>
     <article class="panel"><p class="tag">Marketplace</p><h3>Amara Diallo</h3><p>New marketplace collection is live with member-only pricing.</p></article>
+    ${featurePanels([
+      ["Events", "RSVP to workshops, livestreams, business meetups, and creator sessions."],
+      ["Messages", "Private member chat, group conversations, and collaboration requests."],
+      ["Photo Albums", "Share launches, events, travel, product shoots, and community galleries."],
+      ["Memories", "Preserve life moments, milestones, stories, and member highlights."]
+    ])}
   `,
   market: `
     <p class="eyebrow">Elite Members</p>
     <h2 class="title">Marketplace</h2>
-    <p class="copy">Buy, sell, boost, and manage digital or physical products.</p>
+    <p class="copy">Buy, sell, boost, and manage digital or physical products with seller tools.</p>
     <div class="row"><div class="stat"><strong>24</strong><span>Live items</span></div><div class="stat"><strong>12</strong><span>Orders</span></div><div class="stat"><strong>UGX</strong><span>Local pricing</span></div></div>
     <article class="panel"><p class="tag">Digital product</p><h3>Creator Starter Kit</h3><span class="price">UGX 35,000</span></article>
     <article class="panel"><p class="tag">Resource</p><h3>Trading Journal Template</h3><span class="price">UGX 20,000</span></article>
     <article class="panel"><p class="tag">Merchandise</p><h3>Elite Brand Hoodie</h3><span class="price">UGX 75,000</span></article>
+    ${featurePanels([
+      ["Seller Dashboard", "Manage listings, inventory, orders, delivery status, and shop performance."],
+      ["Boosted Listings", "Promote products to members and creator audiences."],
+      ["Wallet", "Track purchases, donations, payouts, and local-currency transactions."]
+    ])}
   `,
   creator: `
     <p class="eyebrow">Elite Members</p>
-    <h2 class="title">Creator Studio</h2>
+    <h2 class="title">Creator Lab</h2>
     <p class="copy">Channels, videos, live streams, analytics, collaborations, and AI-assisted production.</p>
     <div class="row"><div class="stat"><strong>1.2K</strong><span>Views</span></div><div class="stat"><strong>7</strong><span>Videos</span></div><div class="stat"><strong>3</strong><span>Collabs</span></div></div>
-    <article class="panel"><p class="tag">Open</p><h3>Upload Video</h3><p>Publish lessons, stories, or product demos.</p></article>
-    <article class="panel"><p class="tag">Open</p><h3>Go Live</h3><p>Start a paid or free live session.</p></article>
-    <article class="panel"><p class="tag">Open</p><h3>Analytics</h3><p>Track subscribers, earnings, and watch time.</p></article>
+    ${featurePanels([
+      ["Channels", "Browse member channels, subscribe, watch videos, and follow creators."],
+      ["My Channel", "Publish videos, organize playlists, and manage your creator profile."],
+      ["Live Streams", "Start paid or free live sessions for members and buyers."],
+      ["Creator Analytics", "Track subscribers, earnings, views, watch time, and conversion."],
+      ["Collaborations", "Find partners, accept requests, and build projects together."]
+    ])}
   `,
-  ai: `
+  future: `
     <p class="eyebrow">Elite Members</p>
-    <h2 class="title">AI Lab</h2>
+    <h2 class="title">Future Lab</h2>
     <p class="copy">AI companions, dream journal, life legacy archive, memory palace, and shared experiences.</p>
-    <article class="panel"><p class="tag">Open</p><h3>Create AI Companion</h3><p>Build a friendly assistant that learns your goals.</p></article>
-    <article class="panel"><p class="tag">Open</p><h3>Dream Journal</h3><p>Record dreams and generate meaning summaries.</p></article>
-    <article class="panel"><p class="tag">Open</p><h3>Life Legacy</h3><p>Preserve stories, memories, and future messages.</p></article>
+    ${featurePanels([
+      ["AI Companions", "Create assistants for coaching, creativity, learning, and daily planning."],
+      ["Dream Journal", "Record dreams and generate meaning summaries."],
+      ["Life Legacy", "Preserve stories, memories, future messages, and personal archives."],
+      ["Memory Palace", "Organize important people, places, lessons, and moments."],
+      ["Shared Experiences", "Build collaborative memories, group reflections, and community stories."]
+    ])}
   `,
-  profile: `
+  dashboard: `
     <p class="eyebrow">Elite Members</p>
-    <h2 class="title">Profile</h2>
-    <p class="copy">Your member identity, wallet, reputation, and account settings.</p>
+    <h2 class="title">Dashboard</h2>
+    <p class="copy">Your member identity, wallet, reputation, settings, orders, and account overview.</p>
     <article class="panel"><h3>Trader Derick Asiimwe</h3><p class="tag">Gold Member</p><p>Creator, marketplace seller, and Elite community builder.</p></article>
-    <article class="panel"><p class="tag">Open</p><h3>Wallet</h3><p>View balance, donations, orders, and transactions.</p></article>
-    <article class="panel"><p class="tag">Open</p><h3>Settings</h3><p>Manage account, privacy, notifications, and membership.</p></article>
+    <div class="row"><div class="stat"><strong>Gold</strong><span>Membership</span></div><div class="stat"><strong>UGX</strong><span>Wallet</span></div><div class="stat"><strong>94</strong><span>Reputation</span></div></div>
+    ${featurePanels([
+      ["Wallet", "View balance, donations, orders, payouts, and transactions."],
+      ["Social Reputation", "See trust score, badges, reviews, member impact, and activity strength."],
+      ["Settings", "Manage account, privacy, notifications, membership, and security."],
+      ["Contact", "Reach Elite support, partnerships, or community management."]
+    ])}
   `
 };
 

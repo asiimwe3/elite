@@ -20,7 +20,6 @@ import java.util.Map;
 public class MainActivity extends Activity {
     private final int midnight = Color.rgb(13, 16, 32);
     private final int panel = Color.rgb(24, 28, 51);
-    private final int panelLight = Color.rgb(33, 39, 70);
     private final int gold = Color.rgb(245, 158, 11);
     private final int goldSoft = Color.rgb(255, 209, 102);
     private final int text = Color.rgb(248, 250, 252);
@@ -55,12 +54,11 @@ public class MainActivity extends Activity {
         ));
 
         addNav("Home");
-        addNav("Members");
-        addNav("Feed");
+        addNav("Community");
         addNav("Market");
         addNav("Creator");
-        addNav("AI");
-        addNav("Profile");
+        addNav("Future");
+        addNav("Dashboard");
 
         return root;
     }
@@ -69,7 +67,7 @@ public class MainActivity extends Activity {
         Button button = new Button(this);
         button.setText(label);
         button.setAllCaps(false);
-        button.setTextSize(11);
+        button.setTextSize(10);
         button.setTextColor(muted);
         button.setPadding(dp(4), 0, dp(4), 0);
         button.setBackground(round(Color.TRANSPARENT, dp(14), Color.TRANSPARENT));
@@ -98,51 +96,89 @@ public class MainActivity extends Activity {
         scroll.addView(page);
 
         switch (screen) {
-            case "Members":
+            case "Membership":
                 header(page, "Membership", "Choose your access level and unlock creator, marketplace, and AI tools.");
                 membershipCards(page);
                 break;
-            case "Feed":
-                header(page, "Elite Feed", "Community posts, creator updates, events, and member wins.");
+            case "Community":
+                header(page, "Community", "Feed, events, messages, member spaces, albums, and memories in one social hub.");
                 postComposer(page);
                 card(page, "Brian Ochieng", "Just launched my first creator channel and hit 300 subscribers this week.", "Creator Win");
                 card(page, "Amara Diallo", "New marketplace collection is live. Handmade jewelry with member-only pricing.", "Marketplace");
                 card(page, "Elite Team", "This weekend: creator livestream workshop and marketplace seller Q&A.", "Event");
+                featureList(page, new String[][]{
+                        {"Events", "RSVP to workshops, livestreams, business meetups, and creator sessions."},
+                        {"Messages", "Private member chat, group conversations, and collaboration requests."},
+                        {"Photo Albums", "Share launches, events, travel, product shoots, and community galleries."},
+                        {"Memories", "Preserve life moments, milestones, stories, and member highlights."}
+                });
                 break;
             case "Market":
-                header(page, "Marketplace", "Buy, sell, boost, and manage digital or physical products.");
+                header(page, "Marketplace", "Buy, sell, boost, and manage digital or physical products with seller tools.");
                 quickStats(page, new String[][]{{"24", "Live items"}, {"12", "Orders"}, {"UGX", "Local pricing"}});
                 productCard(page, "Creator Starter Kit", "Digital product", "UGX 35,000");
                 productCard(page, "Trading Journal Template", "Resource", "UGX 20,000");
                 productCard(page, "Elite Brand Hoodie", "Merchandise", "UGX 75,000");
+                featureList(page, new String[][]{
+                        {"Seller Dashboard", "Manage listings, inventory, orders, delivery status, and shop performance."},
+                        {"Boosted Listings", "Promote products to members and creator audiences."},
+                        {"Wallet", "Track purchases, donations, payouts, and local-currency transactions."}
+                });
                 break;
             case "Creator":
-                header(page, "Creator Studio", "Channels, videos, live streams, analytics, collaborations, and AI-assisted production.");
+                header(page, "Creator Lab", "Channels, videos, live streams, analytics, collaborations, and AI-assisted production.");
                 quickStats(page, new String[][]{{"1.2K", "Views"}, {"7", "Videos"}, {"3", "Collabs"}});
-                actionCard(page, "Upload Video", "Publish lessons, stories, or product demos.");
-                actionCard(page, "Go Live", "Start a paid or free live session.");
-                actionCard(page, "Analytics", "Track subscribers, earnings, and watch time.");
+                featureList(page, new String[][]{
+                        {"Channels", "Browse member channels, subscribe, watch videos, and follow creators."},
+                        {"My Channel", "Publish videos, organize playlists, and manage your creator profile."},
+                        {"Live Streams", "Start paid or free live sessions for members and buyers."},
+                        {"Creator Analytics", "Track subscribers, earnings, views, watch time, and conversion."},
+                        {"Collaborations", "Find partners, accept requests, and build projects together."}
+                });
                 break;
-            case "AI":
-                header(page, "AI Lab", "AI companions, dream journal, life legacy archive, memory palace, and shared experiences.");
-                actionCard(page, "Create AI Companion", "Build a friendly assistant that learns your goals.");
-                actionCard(page, "Dream Journal", "Record dreams and generate meaning summaries.");
-                actionCard(page, "Life Legacy", "Preserve stories, memories, and future messages.");
+            case "Future":
+                header(page, "Future Lab", "AI companions, dream journal, life legacy archive, memory palace, and shared experiences.");
+                featureList(page, new String[][]{
+                        {"AI Companions", "Create assistants for coaching, creativity, learning, and daily planning."},
+                        {"Dream Journal", "Record dreams and generate meaning summaries."},
+                        {"Life Legacy", "Preserve stories, memories, future messages, and personal archives."},
+                        {"Memory Palace", "Organize important people, places, lessons, and moments."},
+                        {"Shared Experiences", "Build collaborative memories, group reflections, and community stories."}
+                });
                 break;
-            case "Profile":
-                header(page, "Profile", "Your member identity, wallet, reputation, and account settings.");
+            case "Dashboard":
+                header(page, "Dashboard", "Your member identity, wallet, reputation, settings, orders, and account overview.");
                 profileCard(page);
-                actionCard(page, "Wallet", "View balance, donations, orders, and transactions.");
-                actionCard(page, "Settings", "Manage account, privacy, notifications, and membership.");
+                quickStats(page, new String[][]{{"Gold", "Membership"}, {"UGX", "Wallet"}, {"94", "Reputation"}});
+                featureList(page, new String[][]{
+                        {"Wallet", "View balance, donations, orders, payouts, and transactions."},
+                        {"Social Reputation", "See trust score, badges, reviews, member impact, and activity strength."},
+                        {"Settings", "Manage account, privacy, notifications, membership, and security."},
+                        {"Contact", "Reach Elite support, partnerships, or community management."}
+                });
+                break;
+            case "About":
+                header(page, "About Elite", "A premium social commerce and creator platform for members who build, learn, sell, and collaborate.");
+                featureList(page, new String[][]{
+                        {"Mission", "Help members create income, community, and long-term digital identity."},
+                        {"Membership Model", "Bronze, Silver, Gold, and Platinum access across social, creator, market, and AI tools."},
+                        {"Contact", "Support and partnerships stay close to the member experience."}
+                });
                 break;
             default:
                 hero(page);
                 quickStats(page, new String[][]{{"Social", "Community"}, {"Creator", "Tools"}, {"Market", "Commerce"}});
-                sectionTitle(page, "Explore Elite Members");
-                actionCard(page, "Membership", "Upgrade from bronze to platinum for deeper platform access.");
-                actionCard(page, "Creator Channels", "Watch videos, subscribe to channels, and join live streams.");
-                actionCard(page, "Marketplace", "Discover products, digital resources, and seller dashboards.");
-                actionCard(page, "AI Future Lab", "Companions, memories, shared experiences, and legacy tools.");
+                sectionTitle(page, "Imported Website Features");
+                featureList(page, new String[][]{
+                        {"About", "Platform story, promise, and contact path."},
+                        {"Membership", "Bronze, Silver, Gold, and Platinum tiers."},
+                        {"Community", "Feed, events, messages, albums, memories, and community activity."},
+                        {"Channels", "Video channels, livestreams, subscriptions, and my channel tools."},
+                        {"Marketplace", "Items, orders, seller dashboard, local pricing, and boosted listings."},
+                        {"Creator Lab", "Studio tools, analytics, collaborations, and publishing workflow."},
+                        {"Future Lab", "AI companions, shared experiences, life legacy, dream journal, and memory palace."},
+                        {"Dashboard", "Profile, wallet, social reputation, settings, and member overview."}
+                });
                 break;
         }
 
@@ -162,7 +198,7 @@ public class MainActivity extends Activity {
         box.addView(subtitle);
         box.addView(spacer(18));
         Button cta = primaryButton("Start exploring");
-        cta.setOnClickListener(v -> showScreen("Members"));
+        cta.setOnClickListener(v -> showScreen("Membership"));
         box.addView(cta);
         page.addView(box);
     }
@@ -235,8 +271,10 @@ public class MainActivity extends Activity {
         page.addView(spacer(12));
     }
 
-    private void actionCard(LinearLayout page, String title, String description) {
-        card(page, title, description, "Open");
+    private void featureList(LinearLayout page, String[][] features) {
+        for (String[] feature : features) {
+            card(page, feature[0], feature[1], "Open");
+        }
     }
 
     private void card(LinearLayout page, String title, String description, String tag) {

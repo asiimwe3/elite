@@ -254,7 +254,7 @@ h1 {
 
 .tabs {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 3px;
   padding: 8px;
   background: var(--ink);
@@ -266,7 +266,7 @@ h1 {
   border-radius: 15px;
   color: var(--muted);
   background: transparent;
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 800;
   padding: 0 2px;
 }
