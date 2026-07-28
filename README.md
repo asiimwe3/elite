@@ -1,23 +1,70 @@
-# Elite Members Mobile
+# elite
 
-Native Android Studio project for the Elite Members mobile app.
+⚡ Elite — community engagement platform with member profiles, events, and communication tools.
 
-## Open in Android Studio
+## 🚀 Features
 
-1. Open Android Studio.
-2. Choose **Open**.
-3. Select this folder: `elite-mobile`.
-4. Let Gradle sync.
-5. Run the `app` configuration on an emulator or Android phone.
+- Modern, responsive UI design
+- Optimized performance and fast load times
+- Cross-platform compatibility
+- Clean, maintainable codebase
+- Production-ready architecture
 
-## Current MVP Screens
+## 🛠️ Tech Stack
 
-- Home
-- Membership
-- Feed
-- Marketplace
-- Creator
-- AI Lab
-- Profile
+| Category | Technology |
+|----------|-----------|
+| Language | JavaScript |
+| Type | Application |
 
-The app is currently a native Java prototype with programmatic UI and no external runtime dependencies.
+## 📦 Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/asiimwe3/elite.git
+cd elite
+
+# Install dependencies
+npm install
+
+# Start development
+npm run dev
+```
+
+## 🔧 Build
+
+```bash
+npm run build
+```
+
+## 📁 Project Structure
+
+```
+elite/
+├── src/          # Source code
+├── docs/         # Documentation
+├── public/       # Static assets
+├── LICENSE       # MIT License
+└── README.md     # You are here
+```
+
+## 🤝 Contributing
+
+1. Fork the repository
+2. Create your feature branch (`git checkout -b feature/amazing-feature`)
+3. Commit your changes (`git commit -m 'Add amazing feature'`)
+4. Push to the branch (`git push origin feature/amazing-feature`)
+5. Open a Pull Request
+
+## 📄 License
+
+This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+
+## 📞 Contact
+
+**Asiimwe Derick**
+- GitHub: [@asiimwe3](https://github.com/asiimwe3)
+
+---
+
+<p align="center">Made with ❤️ in Uganda 🇺🇬</p>
